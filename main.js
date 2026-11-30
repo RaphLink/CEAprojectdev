@@ -18,3 +18,21 @@
         });
     }
 })();
+
+/* Get Started page: if sending the form failed, the worker sends the visitor
+   back to start.html?error=... . This shows a matching message above the form
+   so they know what to fix. On every other page it does nothing. */
+(function () {
+    var box = document.getElementById("form-alert");
+    if (!box) return;
+    var error = new URLSearchParams(window.location.search).get("error");
+    var messages = {
+        missing: "Please fill in your name, a valid email address, and a short description of your project, then try again.",
+        send: "Sorry, your request couldn't be sent just now. Please try again in a few minutes, or email me directly at aleitlein@ceaprojectdev.com",
+        form: "Something went wrong reading the form. Please try again."
+    };
+    if (message[error]) {
+        box.textContent = messages[error];
+        box.hidden = false;
+    }
+})();

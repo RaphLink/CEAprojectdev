@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Get Started | CEA Projects</title>
+
+    <meta name="description" content="Tell CEA Projects about your website, spreadsheet, data, or computer project. I'll reply within two business days."> 
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER AND NAVIGATION-->
+<header class="site">
+    <div class="wrap bar">
+
+        <a class="brand" href="index.html">
+            <img src="images/cea_logo.png" width="56" height="56" alt="">
+            <span>Christ Establishes All
+            <small>CEA Projects: websites and data projects</small>
+            </span>
+        </a>
+
+        <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a class="btn" href="start.html" aria-current="page">Get Started</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="band page-head" aria-labelledby="page-title">
+        <div class="wrap">
+            <p class="eyebrow">Get Started</p>
+            <h1 id="page-title">Tell Me About Your Project</h1>
+            <p class="lede">
+                You don't need to know exactly what technology you need. Just tell me what you're
+                trying to accomplish or the problems you'd like to solve, and I'll reply within two
+                business days.
+            </p>
+        </div>
+    </section>
+
+    <!-- REQUEST FORM-->
+    <section aria-label="Project request form">
+        <div class="wrap start-grid">
+
+            <div class="form-card">
+
+                <!-- Show only if something went wrong when the form was sent (see main.js)-->
+                <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+                <!-- The form is sent to /api/contact, which src/worker.js handles on Cloudflare.
+                     Fields marked "required" must be filled in before the form will send.-->
+                <form name="get-started" method="POST" action="/api/contact">
+                    <!-- Spam trap: hidden from people, so only bots fill it in. -->
+                    <p class="hidden">
+                        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                    </p>
+                    <p class="full form-note">Fields marked <span class="req" aria-hidden="true">*</span>are required.</p>
+                    <div>
+                        <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div>
+                        <label for="org">Organization <span class="hint">(church, business, if any)</span></label>
+                        <input type="text" id="org" name="organization" autocomplete="organization" maxlength="150">
+                    </div>
+                    <div>
+                        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" autocomplete="email" maxlength="200" required>
+                    </div>
+
+                    <div>
+                        <label for="phone">Phone <span class="hint">(optional)</span></label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
+                    </div>
+
+                    <div>
+                        <label for="contact-method">Best way to reach you</label>
+                        <select id="contact-method" name="contact-method">
+                            <option>Email</option>
+                            <option>Phone</option>
+                            <option>Either is fine</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="type">This is for</label>
+                        <select id="type" name="organization-type">
+                            <option value="">Choose one</option>
+                            <option>Myself or my family</option>
+                            <option>Church or ministry</option>
+                            <option>Small business</option>
+                            <option>Nonprofit or organization</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="full">
+                        <label for="site">Current website <span class="hint">(if you have one)</span></label>
+                        <input type="url" id="site" name="current-website" placeholder="https://" maxlength="300">
+                    </div>
+
+                    <fieldset class="full">
+                        <legend>What can I help you with? <span class="hint">Check all that apply.</span></legend>
+                        <div class="checks">
+                            <label><input type="checkbox" name="services" value="New website">A new website</label>
+                            <label><input type="checkbox" name="services" value="Website redesign">Improving my current website</label>
+                            <label><input type="checkbox" name="services" value="Spreadsheets and data">Spreadsheets or organizing information</label>
+                            <label><input type="checkbox" name="services" value="Online forms">Online forms or sign-ups</label>
+                            <label><input type="checkbox" name="services" value="Computer guidance">Computer or software help</label>
+                            <label><input type="checkbox" name="services" value="Custom project">A custom project or tracking tool</label>
+                            <label><input type="checkbox" name="services" value="Website care">Monthly website care</label>
+                            <label><input type="checkbox" name="services" value="Not sure">Not sure yet</label>
+                        </div>
+                    </fieldset>
+
+                    <div>
+                        <label for="budget">Budget</label>
+                        <select id="budget" name="budget">
+                            <option value="">Choose one</option>
+                            <option>Under $500</option>
+                            <option>$500 - $1,000</option>
+                            <option>$1,000 - $2,500</option>
+                            <option>Over $2,500</option>
+                            <option>Not sure yet</option>
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="timeline">When do you need it?</label>
+                        <select id="timeline" name="timeline">
+                            <option value="">Choose one</option>
+                            <option>As soon as possible</option>
+                            <option>Within 1-2 months</option>
+                            <option>In 3 months or more</option>
+                            <option>Just exploring</option>
+                        </select>
+                    </div>
+
+                    <div class="full">
+                        <label for="message">Tell me about your project <span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" maxlength="5000" required placeholder="What are you trying to accomplish? What isn't working today?"></textarea>
+                    </div>
+
+                    <p class="privacy full">
+                        Please don't include passwords, payment details, or personal health information.
+                        I only use what you send to reply to you about your project.
+                    </p>
+
+                    <div class="full">
+                        <button class="btn" type="submit">Send My Request</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- WHAT HAPPENS NEXT-->
+            <aside class="band next" aria-labelledby="next-title">
+                <h2 id="next-title">What Happens Next</h2>
+                <ol>
+                    <li>I read your request and reply within two business days.</li>
+                    <li>We talk about your goals, budget, and timeline. Consultations are available by appointment, mostly evenings and weekends.</li>
+                    <li>If it's a good fit, I send a written Project Proposal for you to review before any work begins.</li>
+                </ol>
+                <p>Prefer email? Write to <a href="mailto:aleitlein@ceaprojectdev.com">aleitlein@ceaprojectdev.com</a></p>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="band">
+    <div class="wrap">
+        <div class="foot-grid">
+            <div>
+                <p class="foot-brand">
+                    <img src="images/cea_logo.png" width="64" height="64" alt="">
+                    <span class="brand-name">
+                        Christ Establishes All
+                    </span>
+                </p>
+
+                <p class="foot-verse">
+                    "No one, having put his hand to the plow, and looking back, is fit for the kingdom of God." Luke 9:62
+                </p>
+            </div>
+
+            <div>
+                <h3>Pages</h3>
+                <ul>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="start.html">Get Started</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>
+                        <a href="mailto:aleitlein@ceaprojectdev.com">Email me</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Company</h3>
+                <ul>
+                    <li>Christ Establishes All</li>
+                </ul>
+            </div>
+        </div>
+        <p class="copy">
+            &copy; 2026 Christ Establishes All (CEA).
+            CEA Projects provides website development,
+            data organization, and technology assistance.
+        </p>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>

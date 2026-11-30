@@ -322,3 +322,15 @@ html:has(.section-tabs) { scroll-padding-top: 9rem; }
 @media (max-width: 600px) {
   .details > div { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================
+   Get Started page additions
+   ========================================================== */
+
+/* Red star next to required fields, and the note explaining it. */
+.req { color: #B3261E; font-weight: 700; }
+.form-note { margin: 0; font-size: .95rem; color: var(--muted); }
+
+/* Error message shown above the form if sending failed (see main.js). */
+.form-alert { margin: 0 0 1.5rem; padding: 1rem 1.2rem; border-radius: 10px; background: #FBEBEB; border-left: 4px solid #B3261E; color: #5C1410; font-size: 1rem; }
+.form-alert[hidden] { display: none; }
