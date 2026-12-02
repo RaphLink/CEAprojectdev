@@ -1,0 +1,19 @@
+// Cloudflare settings for ceaprojectdev.com
+{
+    // Must match the Worker's name in your Cloudflare dashboard (Workers & Pages).
+    "name": "ceaprojectdev",
+
+    // The worker that handles the Get Started form.
+    "main": "src/worker.js",
+    "compatibility_date": "2026-11-01",
+
+    // The website's files (pages, styles, images) live in the "public" folder.
+    // Anything outside "public" (like src/ and pproject docs.md) is never published.
+    "assets": {
+        "directory": "./public",
+        "binding": "ASSETS",
+        "not_found_handling": "404-page"
+    }
+
+    // Email settings get added here later, once Email Routing is turned on.
+}
