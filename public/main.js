@@ -31,7 +31,7 @@
         send: "Sorry, your request couldn't be sent just now. Please try again in a few minutes, or email me directly at aleitlein@ceaprojectdev.com",
         form: "Something went wrong reading the form. Please try again."
     };
-    if (message[error]) {
+    if (messages[error]) {
         box.textContent = messages[error];
         box.hidden = false;
     }
